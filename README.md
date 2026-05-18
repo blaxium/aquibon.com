@@ -70,20 +70,23 @@ www.aquibon.com/
 
 ## Screenshots
 
-Homepage hero and about section:
-![Homepage](assets/images/hero.png)
+Homepage:
+![Homepage](.vscode/screenshots/01-homepage.png)
 
-Solar installation project (Matabeleland):
-![Solar Installation](assets/images/Aquibonn.jpeg)
+About Aquibon:
+![About](.vscode/screenshots/02-about.png)
 
-Borehole drilling operations:
-![Borehole Drilling](assets/images/drilling.jpg)
+Lorentz Partner Section:
+![Lorentz Partner](.vscode/screenshots/03-lorentz-partner.png)
 
-Water treatment systems:
-![Water Treatment](assets/images/WaterTreatment.jpg)
+Projects Portfolio:
+![Projects](.vscode/screenshots/04-projects.png)
 
-Smart Tap pay-per-use water system:
-![Smart Tap](assets/images/smartTAP.png)
+Contact Page:
+![Contact](.vscode/screenshots/05-contacts.png)
+
+Footer:
+![Footer](.vscode/screenshots/06-footer.png)
 
 ---
 
@@ -108,7 +111,7 @@ This is a static site. To run locally, serve the root directory with any HTTP se
 
 ## Credits
 
-Developed by Blaxium - https://blaxium.com
+Developed and Hosted by Blaxium - https://blaxium.com
 
 Client: Aquibon Pvt Ltd - https://aquibon.com
 
@@ -116,4 +119,4 @@ Client: Aquibon Pvt Ltd - https://aquibon.com
 
 ## License
 
-Copyright 2024 Aquibon Pvt Ltd. All rights reserved.
+Copyright 2026 Aquibon. All rights reserved.

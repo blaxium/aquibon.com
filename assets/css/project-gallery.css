@@ -691,7 +691,8 @@ Version: 1.0.0
 
 /* Ensure body is properly reset when no modals are active */
 body:not(.modal-open) {
-    overflow: auto !important;
+    overflow-x: clip !important;
+    overflow-y: visible !important;
     padding-right: 0 !important;
 }
 
@@ -716,7 +717,6 @@ html, body {
 html:not(.modal-open), 
 body:not(.modal-open) {
     overflow-x: clip;
-    overflow-y: auto;
 }
 
 /* Force remove any potential overlay artifacts */
