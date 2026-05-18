@@ -1,0 +1,245 @@
+# Aquibon Water & Solar Solutions Website Configuration
+# Developer: Blaxium Hub
+# Author: Brian Guvava
+
+project:
+  name: "Aquibon Pvt Ltd"
+  version: "1.0.0"
+  description: "Premier water, solar, and irrigation solutions provider in Zimbabwe"
+  url: "https://aquibon.com"
+  
+company:
+  name: "Aquibon Pvt Ltd"
+  address: "9 Peterborough Road, Belmont, Bulawayo, Zimbabwe"
+  phone: 
+    - "+263 292 461 739"
+    - "+263 773 764 844"
+    - "+263 717 263 724"
+  email: "info@aquibon.com"
+  social:
+    twitter: "https://twitter.com/Aquibon_ZW"
+    facebook: "https://www.facebook.com/Aquibon-105903831779965"
+    whatsapp: "https://wa.me/263773764844"
+
+developer:
+  company: "Baxium Hub"
+  website: "blaxium.com"
+  author: "Brian Guvava"
+
+design:
+  inspiration_sites:
+    - "https://www.lorentz.de/"
+    - "https://www.solar.com/"
+    - "https://www.waterwell.com/"
+  
+  color_palette:
+    primary:
+      green: "#2E7D32"
+      black: "#212121"
+    secondary:
+      blue: "#1976D2"
+      orange: "#FF6F00"
+    
+  typography:
+    primary_font: "Poppins, sans-serif"
+    secondary_font: "Open Sans, sans-serif"
+    font_weights: [300, 400, 500, 600, 700]
+
+features:
+  navigation:
+    sticky: true
+    mobile_menu: true
+    smooth_scroll: true
+  
+  scroll_to_top: true
+  lazy_loading: true
+  animations: true
+  progressive_enhancement: true
+
+pages:
+  core:
+    - name: "Home"
+      file: "index.html"
+      template: "home"
+    - name: "About"
+      file: "about.html"
+      template: "about"
+    - name: "Contact"
+      file: "contact.html"
+      template: "contact"
+  
+  services:
+    - name: "Water Solutions"
+      file: "water-solutions.html"
+      template: "service-category"
+      subcategories:
+        - "Borehole Drilling Services"
+        - "Solar Water Pumping Systems"
+        - "Water Storage Solutions"
+    - name: "Solar Solutions"
+      file: "solar-solutions.html"
+      template: "service-category"
+      subcategories:
+        - "Residential Solar Systems"
+        - "Commercial Solar Installations"
+        - "Solar Irrigation Systems"
+    - name: "Engineering & Consulting"
+      file: "engineering-consulting.html"
+      template: "service-category"
+      subcategories:
+        - "Project Management"
+        - "Engineering Consulting"
+  
+  products:
+    - name: "Water Products"
+      file: "water-products.html"
+      template: "product-category"
+      subcategories:
+        - "Pumps & Equipment"
+        - "Water Storage Tanks"
+    - name: "Solar Products"
+      file: "solar-products.html"
+      template: "product-category"
+      subcategories:
+        - "Solar Panels"
+        - "Inverters & Controllers"
+        - "Batteries & Storage"
+    - name: "Irrigation Products"
+      file: "irrigation-products.html"
+      template: "product-category"
+      subcategories:
+        - "Drip Irrigation Systems"
+        - "Sprinkler Systems"
+  
+  additional:
+    - name: "Projects"
+      file: "projects.html"
+      template: "projects"
+    - name: "FAQ"
+      file: "faq.html"
+      template: "faq"
+    - name: "News & Blog"
+      file: "blog.html"
+      template: "blog"
+    - name: "Careers"
+      file: "careers.html"
+      template: "careers"
+
+partnerships:
+  key_partners:
+    - "Lorentz Solar Pumps"
+  
+  certifications:
+    - "ISO Certified"
+    - "Local Authority Approvals"
+    - "ZINWA Approved Contractor"
+
+service_areas:
+  zimbabwe:
+    - "Bulawayo and surrounding areas"
+    - "Matabeleland North & South"
+    - "Midlands Province"
+    - "Nationwide coverage available"
+  
+  international:
+    - "Botswana"
+    - "Zambia"
+    - "Mozambique"
+    - "Regional SADC projects"
+
+build:
+  output_directory: "./dist"
+  source_directory: "./src"
+  
+  optimization:
+    minify_html: true
+    minify_css: true
+    minify_js: true
+    optimize_images: true
+    generate_webp: true
+    critical_css: true
+  
+  development:
+    live_reload: true
+    source_maps: true
+    hot_reload: true
+
+performance:
+  target_metrics:
+    first_contentful_paint: "< 1.5s"
+    largest_contentful_paint: "< 2.5s"
+    cumulative_layout_shift: "< 0.1"
+    first_input_delay: "< 100ms"
+  
+  optimization:
+    lazy_load_images: true
+    defer_non_critical_js: true
+    preload_critical_resources: true
+    use_webp_images: true
+    minify_assets: true
+
+seo:
+  meta:
+    title_template: "%s | Aquibon - Water & Solar Solutions Zimbabwe"
+    description: "Zimbabwe's premier provider of borehole drilling, solar installations, and irrigation systems. Professional water and energy solutions across Southern Africa."
+    keywords: "borehole drilling Bulawayo, solar installation Zimbabwe, water pumping systems, irrigation systems Zimbabwe, Aquibon Zimbabwe, water solutions, solar solutions, engineering consulting, water storage, solar energy, irrigation products, water products, solar products, water well services, solar pumps, water tanks, drip irrigation."
+  
+  structured_data: true
+  sitemap: true
+  robots_txt: true
+
+analytics:
+  google_analytics: true
+  google_tag_manager: true
+  facebook_pixel: false
+  
+social_media:
+  facebook: "https://www.facebook.com/Aquibon-105903831779965"
+  twitter: "https://twitter.com/Aquibon_ZW"
+  whatsapp: "https://wa.me/263773764844"
+
+third_party:
+  fonts:
+    google_fonts:
+      - "Poppins:300,400,500,600,700"
+      - "Open Sans:300,400,600,700"
+  
+  libraries:
+    bootstrap: "5.3.0"
+    font_awesome: "6.4.0"
+    aos: "2.3.4"  # Animate On Scroll
+    swiper: "8.4.0"  # For sliders/carousels
+  
+  apis:
+    google_maps: true
+    contact_form: true
+
+security:
+  content_security_policy: true
+  https_redirect: true
+  security_headers: true
+
+success_criteria:
+  performance_metrics:
+    page_load_time: "< 2 seconds on 3G connections"
+    first_contentful_paint: "< 1.5 seconds"
+    lighthouse_performance_score: "> 90"
+    mobile_usability_score: "100/100"
+  
+  user_experience_metrics:
+    bounce_rate: "< 40%"
+    time_on_site: "> 2 minutes"
+    pages_per_session: "> 3"
+    mobile_traffic_accommodation: "100%"
+  
+  business_metrics:
+    inquiry_form_submissions: "Track and optimize"
+    product_page_views: "Monitor engagement"
+    contact_information_clicks: "Measure intent"
+    brand_recognition: "Showcase partnerships effectively"
+  
+  technical_metrics:
+    uptime: "99.9%"
+    critical_accessibility_issues: "Zero"
+    security_vulnerabilities: "Zero"
+    cross_browser_compatibility: "100%"

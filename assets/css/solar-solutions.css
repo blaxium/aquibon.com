@@ -1,0 +1,892 @@
+/*
+=====================================
+AQUIBON WEBSITE - SOLAR SOLUTIONS PAGE CSS
+=====================================
+Project: Aquibon Water & Solar Solutions
+Developer: Blaxium Hub
+Author: Brian Guvava
+Version: 1.0.0
+=====================================
+*/
+
+/* ===== SOLAR HERO SECTION ===== */
+.solar-hero-section {
+    position: relative;
+    height: 70vh;
+    min-height: 500px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.solar-hero-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.hero-bg-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.solar-hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        135deg,
+        rgba(33, 33, 33, 0.85) 0%,
+        rgba(46, 125, 50, 0.75) 50%,
+        rgba(255, 111, 0, 0.85) 100%
+    );
+    z-index: 2;
+}
+
+.solar-hero-content {
+    position: relative;
+    z-index: 3;
+    color: var(--white);
+    text-align: center;
+    padding: 2rem 0;
+}
+
+.solar-hero-title {
+    font-family: var(--font-primary);
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: var(--font-bold);
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.solar-hero-subtitle {
+    font-family: var(--font-secondary);
+    font-size: clamp(1.1rem, 2.5vw, 1.3rem);
+    line-height: 1.6;
+    margin-bottom: 2rem;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.hero-cta-buttons .btn {
+    font-size: 1.1rem;
+    padding: 0.875rem 2rem;
+    border-radius: 50px;
+    font-weight: var(--font-medium);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-cta-buttons .btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.6s;
+}
+
+.hero-cta-buttons .btn:hover::before {
+    left: 100%;
+}
+
+.solar-hero-scroll {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+}
+
+.scroll-indicator {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: var(--white);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    animation: bounce 2s infinite;
+}
+
+.scroll-indicator:hover {
+    transform: translateY(-5px);
+    color: var(--accent-orange);
+}
+
+.scroll-indicator i {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.scroll-indicator p {
+    font-size: 0.875rem;
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: var(--font-medium);
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% {
+        transform: translateY(0);
+    }
+    40% {
+        transform: translateY(-10px);
+    }
+    60% {
+        transform: translateY(-5px);
+    }
+}
+
+/* ===== SOLAR OVERVIEW SECTION ===== */
+.solar-overview-section {
+    padding: 5rem 0;
+    background: linear-gradient(135deg, rgba(46, 125, 50, 0.05) 0%, rgba(255, 111, 0, 0.05) 100%);
+    position: relative;
+}
+
+.benefit-card {
+    background: var(--white);
+    border-radius: 15px;
+    padding: 2.5rem 1.5rem;
+    text-align: center;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1px solid rgba(46, 125, 50, 0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+.benefit-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary-green), var(--accent-orange));
+    transform: translateX(-100%);
+    transition: transform 0.4s ease;
+}
+
+.benefit-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 40px rgba(46, 125, 50, 0.2);
+}
+
+.benefit-card:hover::before {
+    transform: translateX(0);
+}
+
+.benefit-icon {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, var(--primary-green), var(--secondary-blue));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    transition: all 0.3s ease;
+}
+
+.benefit-card:hover .benefit-icon {
+    transform: scale(1.1) rotate(5deg);
+    background: linear-gradient(135deg, var(--accent-orange), var(--primary-green));
+}
+
+.benefit-icon i {
+    font-size: 2rem;
+    color: var(--white);
+}
+
+.benefit-card h4 {
+    font-family: var(--font-primary);
+    font-size: 1.25rem;
+    font-weight: var(--font-semibold);
+    color: var(--primary-black);
+    margin-bottom: 1rem;
+}
+
+.benefit-card p {
+    font-family: var(--font-secondary);
+    color: var(--text-gray);
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* ===== SOLAR SERVICES SECTION ===== */
+.solar-services-section {
+    padding: 5rem 0;
+    background: var(--white);
+}
+
+.service-category {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 2.5rem;
+    height: 100%;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1px solid rgba(46, 125, 50, 0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+.service-category::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 6px;
+    background: linear-gradient(90deg, var(--primary-green), var(--accent-orange), var(--secondary-blue));
+    transform: translateX(-100%);
+    transition: transform 0.4s ease;
+}
+
+.service-category:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 60px rgba(46, 125, 50, 0.15);
+}
+
+.service-category:hover::before {
+    transform: translateX(0);
+}
+
+/* Service Category Header */
+.service-category__header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 2px solid rgba(46, 125, 50, 0.1);
+}
+
+.service-category__icon {
+    width: 70px;
+    height: 70px;
+    background: linear-gradient(135deg, var(--primary-green), var(--secondary-blue));
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 1.5rem;
+    transition: all 0.3s ease;
+}
+
+.service-category__icon i {
+    font-size: 1.75rem;
+    color: var(--white);
+}
+
+.service-category:hover .service-category__icon {
+    transform: scale(1.1) rotate(-5deg);
+    background: linear-gradient(135deg, var(--accent-orange), var(--primary-green));
+}
+
+.service-category__title h3 {
+    font-family: var(--font-primary);
+    font-size: 1.5rem;
+    font-weight: var(--font-semibold);
+    color: var(--primary-black);
+    margin-bottom: 0.25rem;
+}
+
+.service-category__title p {
+    font-family: var(--font-secondary);
+    color: var(--text-gray);
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+/* Service Grid */
+.service-grid {
+    margin-bottom: 2rem;
+}
+
+.service-item {
+    display: flex;
+    align-items: flex-start;
+    padding: 1rem 0;
+    border-bottom: 1px solid rgba(46, 125, 50, 0.05);
+    transition: all 0.3s ease;
+}
+
+.service-item:last-child {
+    border-bottom: none;
+}
+
+.service-item:hover {
+    transform: translateX(5px);
+    padding-left: 0.5rem;
+}
+
+.service-item__icon {
+    width: 40px;
+    height: 40px;
+    background: rgba(46, 125, 50, 0.1);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 1rem;
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+}
+
+.service-item:hover .service-item__icon {
+    background: var(--primary-green);
+    transform: scale(1.1);
+}
+
+.service-item__icon i {
+    font-size: 1rem;
+    color: var(--primary-green);
+    transition: color 0.3s ease;
+}
+
+.service-item:hover .service-item__icon i {
+    color: var(--white);
+}
+
+.service-item__content h4 {
+    font-family: var(--font-primary);
+    font-size: 1rem;
+    font-weight: var(--font-medium);
+    color: var(--primary-black);
+    margin-bottom: 0.25rem;
+}
+
+.service-item__content p {
+    font-family: var(--font-secondary);
+    font-size: 0.875rem;
+    color: var(--text-gray);
+    margin: 0;
+    line-height: 1.4;
+}
+
+/* Service CTA */
+.service-category__cta {
+    text-align: center;
+    padding-top: 1.5rem;
+    border-top: 2px solid rgba(46, 125, 50, 0.1);
+}
+
+.service-category__cta .btn {
+    border-radius: 25px;
+    padding: 0.75rem 2rem;
+    font-weight: var(--font-medium);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.service-category__cta .btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.6s;
+}
+
+.service-category__cta .btn:hover::before {
+    left: 100%;
+}
+
+.service-category__cta .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(46, 125, 50, 0.3);
+}
+
+/* ===== SOLAR PACKAGES SECTION ===== */
+.solar-packages-section {
+    padding: 5rem 0;
+    background: linear-gradient(135deg, rgba(46, 125, 50, 0.05) 0%, rgba(255, 111, 0, 0.05) 100%);
+}
+
+.package-card {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 2.5rem;
+    text-align: center;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1px solid rgba(46, 125, 50, 0.1);
+    position: relative;
+    overflow: hidden;
+    height: 100%;
+}
+
+.package-card.featured {
+    border: 2px solid var(--primary-green);
+    transform: scale(1.05);
+}
+
+.package-card.featured::after {
+    content: 'Most Popular';
+    position: absolute;
+    top: 20px;
+    right: -35px;
+    background: var(--accent-orange);
+    color: var(--white);
+    padding: 5px 40px;
+    font-size: 0.875rem;
+    font-weight: var(--font-semibold);
+    transform: rotate(45deg);
+}
+
+.package-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 60px rgba(46, 125, 50, 0.2);
+}
+
+.package-card.featured:hover {
+    transform: scale(1.05) translateY(-10px);
+}
+
+.package-header {
+    margin-bottom: 2rem;
+}
+
+.package-name {
+    font-family: var(--font-primary);
+    font-size: 1.5rem;
+    font-weight: var(--font-semibold);
+    color: var(--primary-black);
+    margin-bottom: 0.5rem;
+}
+
+.package-power {
+    font-size: 2.5rem;
+    font-weight: var(--font-bold);
+    color: var(--primary-green);
+    margin-bottom: 0.5rem;
+}
+
+.package-description {
+    color: var(--text-gray);
+    font-size: 0.9rem;
+}
+
+.package-features {
+    list-style: none;
+    padding: 0;
+    margin: 2rem 0;
+}
+
+.package-features li {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid rgba(46, 125, 50, 0.1);
+    display: flex;
+    align-items: center;
+}
+
+.package-features li:last-child {
+    border-bottom: none;
+}
+
+.package-features li i {
+    color: var(--primary-green);
+    margin-right: 0.75rem;
+    width: 16px;
+}
+
+.package-price {
+    font-size: 1.5rem;
+    font-weight: var(--font-bold);
+    color: var(--primary-black);
+    margin-bottom: 1.5rem;
+}
+
+.package-price span {
+    font-size: 0.875rem;
+    font-weight: var(--font-regular);
+    color: var(--text-gray);
+}
+
+/* ===== SOLAR CALCULATOR SECTION ===== */
+.solar-calculator-section {
+    padding: 5rem 0;
+    background: var(--white);
+}
+
+.calculator-card {
+    background: linear-gradient(135deg, var(--primary-green) 0%, var(--secondary-blue) 100%);
+    border-radius: 20px;
+    padding: 3rem;
+    color: var(--white);
+    text-align: center;
+}
+
+.calculator-form {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+    text-align: left;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: var(--font-medium);
+}
+
+.form-control {
+    width: 100%;
+    padding: 1rem;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    background: rgba(255, 255, 255, 0.95);
+    color: var(--primary-black);
+    transition: all 0.3s ease;
+}
+
+.form-control:focus {
+    outline: none;
+    background: var(--white);
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+}
+
+.calculator-results {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    padding: 2rem;
+    margin-top: 2rem;
+    backdrop-filter: blur(10px);
+}
+
+.result-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.result-item:last-child {
+    border-bottom: none;
+}
+
+.result-value {
+    font-weight: var(--font-semibold);
+    font-size: 1.1rem;
+}
+
+/* ===== TESTIMONIALS SECTION ===== */
+.solar-testimonials-section {
+    padding: 5rem 0;
+    background: linear-gradient(135deg, rgba(46, 125, 50, 0.05) 0%, rgba(255, 111, 0, 0.05) 100%);
+}
+
+.testimonial-card {
+    background: var(--white);
+    border-radius: 15px;
+    padding: 2rem;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    border: 1px solid rgba(46, 125, 50, 0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+.testimonial-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary-green), var(--accent-orange));
+    transform: translateX(-100%);
+    transition: transform 0.4s ease;
+}
+
+.testimonial-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(46, 125, 50, 0.15);
+}
+
+.testimonial-card:hover::before {
+    transform: translateX(0);
+}
+
+.testimonial-stars {
+    color: var(--accent-orange);
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+}
+
+.testimonial-text {
+    font-style: italic;
+    color: var(--text-gray);
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+    position: relative;
+}
+
+.testimonial-text::before {
+    content: '"';
+    font-size: 4rem;
+    color: var(--primary-green);
+    position: absolute;
+    top: -20px;
+    left: -10px;
+    font-family: serif;
+    opacity: 0.3;
+}
+
+.testimonial-author {
+    display: flex;
+    align-items: center;
+}
+
+.author-avatar {
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, var(--primary-green), var(--secondary-blue));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 1rem;
+    color: var(--white);
+    font-weight: var(--font-semibold);
+    font-size: 1.2rem;
+}
+
+.author-info h5 {
+    font-size: 1rem;
+    font-weight: var(--font-semibold);
+    color: var(--primary-black);
+    margin-bottom: 0.25rem;
+}
+
+.author-info p {
+    font-size: 0.875rem;
+    color: var(--text-gray);
+    margin: 0;
+}
+
+/* ===== CTA SECTION ===== */
+.solar-cta-section {
+    padding: 5rem 0;
+    background: linear-gradient(135deg, var(--primary-green) 0%, var(--secondary-blue) 100%);
+    color: var(--white);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.solar-cta-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 20% 80%, rgba(255, 111, 0, 0.3) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(255, 111, 0, 0.2) 0%, transparent 50%);
+    pointer-events: none;
+}
+
+.solar-cta-section h2 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: var(--font-bold);
+    margin-bottom: 1.5rem;
+    position: relative;
+    z-index: 2;
+}
+
+.solar-cta-section p {
+    font-size: 1.2rem;
+    margin-bottom: 2.5rem;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    position: relative;
+    z-index: 2;
+}
+
+.cta-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 2;
+}
+
+.cta-buttons .btn {
+    padding: 1rem 2.5rem;
+    font-size: 1.1rem;
+    font-weight: var(--font-semibold);
+    border-radius: 50px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.cta-buttons .btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.6s;
+}
+
+.cta-buttons .btn:hover::before {
+    left: 100%;
+}
+
+.cta-buttons .btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 991.98px) {
+    .solar-hero-title {
+        font-size: clamp(2rem, 6vw, 3rem);
+    }
+    
+    .service-category__header {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+    
+    .service-category__icon {
+        margin-right: 0;
+        margin-bottom: 1rem;
+    }
+    
+    .package-card.featured {
+        transform: none;
+        margin-bottom: 2rem;
+    }
+    
+    .calculator-form {
+        padding: 0 1rem;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .solar-hero-section {
+        height: 60vh;
+        min-height: 400px;
+    }
+    
+    .solar-overview-section,
+    .solar-services-section,
+    .solar-packages-section,
+    .solar-calculator-section,
+    .solar-testimonials-section,
+    .solar-cta-section {
+        padding: 3rem 0;
+    }
+    
+    .benefit-card,
+    .service-category,
+    .package-card {
+        padding: 2rem 1.5rem;
+    }
+    
+    .hero-cta-buttons {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        align-items: center;
+    }
+    
+    .hero-cta-buttons .btn {
+        width: 100%;
+        max-width: 300px;
+    }
+    
+    .cta-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .cta-buttons .btn {
+        width: 100%;
+        max-width: 300px;
+    }
+    
+    .testimonial-author {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .author-avatar {
+        margin-right: 0;
+        margin-bottom: 1rem;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .solar-hero-content {
+        padding: 1rem;
+    }
+    
+    .benefit-card,
+    .service-category,
+    .package-card,
+    .testimonial-card {
+        padding: 1.5rem;
+    }
+    
+    .service-category__header {
+        margin-bottom: 1.5rem;
+        padding-bottom: 1rem;
+    }
+    
+    .service-category__icon {
+        width: 60px;
+        height: 60px;
+    }
+    
+    .service-category__icon i {
+        font-size: 1.5rem;
+    }
+    
+    .calculator-card {
+        padding: 2rem 1.5rem;
+    }
+    
+    .scroll-indicator {
+        display: none;
+    }
+}
