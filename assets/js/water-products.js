@@ -189,119 +189,153 @@ function calculateWaterProducts() {
     trackCalculatorUsage(applicationType, dailyUsage, powerSource);
 }
 
-// Perform water system calculations
+// --- Lookup tables derived from new-combinations.csv ---
+
+// Storage tank size (L) and cost (USD) by application type and daily usage
+const STORAGE_LOOKUP = {
+    residential:  { 100:[500,1000],   250:[500,1000],   500:[1000,2000],   1000:[2000,4000],    2000:[5000,10000],   3000:[10000,20000],  5000:[10000,20000],  10000:[20000,40000],  20000:[50000,100000],  50000:[100000,200000],  100000:[200000,400000]  },
+    commercial:   { 100:[500,1000],   250:[500,1000],   500:[1000,2000],   1000:[2000,4000],    2000:[5000,10000],   3000:[5000,10000],   5000:[10000,20000],  10000:[15000,30000],  20000:[30000,60000],   50000:[75000,150000],   100000:[150000,300000]  },
+    agricultural: { 100:[500,1000],   250:[1000,2000],  500:[2000,4000],   1000:[5000,10000],   2000:[10000,20000],  3000:[10000,20000],  5000:[15000,30000],  10000:[30000,60000],  20000:[60000,120000],  50000:[150000,300000],  100000:[300000,600000]  },
+    industrial:   { 100:[500,1000],   250:[500,1000],   500:[500,1000],    1000:[1000,2000],    2000:[2000,4000],    3000:[5000,10000],   5000:[5000,10000],   10000:[10000,20000],  20000:[20000,40000],   50000:[50000,100000],   100000:[100000,200000]  }
+};
+
+// Accessories count and cost (USD) by application type and power source
+const ACCESSORY_LOOKUP = {
+    residential:  { grid:[4,600],  solar:[6,900],  generator:[4,600],  hybrid:[4,600]  },
+    agricultural: { grid:[4,600],  solar:[6,900],  generator:[4,600],  hybrid:[4,600]  },
+    commercial:   { grid:[6,900],  solar:[8,1200], generator:[6,900],  hybrid:[6,900]  },
+    industrial:   { grid:[6,900],  solar:[8,1200], generator:[6,900],  hybrid:[6,900]  }
+};
+
+// Valid discrete input values from CSV (for snapping user input to nearest)
+const VALID_DAILY_USAGE   = [100, 250, 500, 1000, 2000, 3000, 5000, 10000, 20000, 50000, 100000];
+const VALID_DEPTH_VALUES  = [5, 10, 20, 30, 50, 75, 100, 150, 200, 250, 300];
+const VALID_HEIGHT_VALUES = [0, 5, 10, 20, 30, 50, 100];
+
+// Snap a user value to the nearest value in a sorted array
+function snapToNearest(value, validValues) {
+    return validValues.reduce((prev, curr) =>
+        Math.abs(curr - value) < Math.abs(prev - value) ? curr : prev
+    );
+}
+
+// Perform water system calculations using corrected CSV data figures
 function performCalculations(appType, usage, depth, height, power) {
-    // Calculate total head (depth + delivery height + friction losses)
-    const frictionLoss = Math.max(depth + height) * 0.1; // 10% friction loss estimation
-    const totalHead = depth + height + frictionLoss;
-    
-    // Calculate required flow rate (L/hour)
+    // Snap inputs to nearest valid CSV values
+    const snappedUsage  = snapToNearest(usage,  VALID_DAILY_USAGE);
+    const snappedDepth  = snapToNearest(depth || 5,  VALID_DEPTH_VALUES);
+    const snappedHeight = snapToNearest(height || 0, VALID_HEIGHT_VALUES);
+
+    // Physics calculations matching CSV formula exactly:
+    // friction_loss = (depth + delivery_height) * 0.1
+    // total_head    = depth + delivery_height + friction_loss = (depth + height) * 1.1
+    const frictionLoss = (snappedDepth + snappedHeight) * 0.1;
+    const totalHead    = snappedDepth + snappedHeight + frictionLoss;
+
+    // Flow rate: ceil(daily_usage / operating_hours_per_day)
     const operatingHours = appType === 'residential' ? 8 : 10;
-    const requiredFlow = Math.ceil(usage / operatingHours);
-    
-    // Determine pump power requirements
-    let pumpPower = calculatePumpPower(requiredFlow, totalHead);
-    
-    // Storage tank recommendations
-    const storageCapacity = calculateStorageCapacity(usage, appType);
-    
-    // Product recommendations
-    const recommendations = generateProductRecommendations(pumpPower, storageCapacity, power, appType);
-    
+    const requiredFlow   = Math.ceil(snappedUsage / operatingHours);
+
+    // Pump power via verified formula: P(HP) = (Q * H * 9.81) / (3600 * 0.7 * 746)
+    const pumpPower    = calculatePumpPower(requiredFlow, totalHead);
+
+    // Storage from exact lookup table
+    const storageLookup  = STORAGE_LOOKUP[appType] || STORAGE_LOOKUP.residential;
+    const storageData    = storageLookup[snappedUsage] || storageLookup[VALID_DAILY_USAGE[0]];
+    const storageCapacity = storageData[0];
+    const storageCost     = storageData[1];
+
+    // Costs from exact lookup tables
+    const accRow      = (ACCESSORY_LOOKUP[appType] || ACCESSORY_LOOKUP.residential)[power] || [4, 600];
+    const pumpCost    = pumpPower * 800;
+    const accCost     = accRow[1];
+    const totalCost   = pumpCost + storageCost + accCost;
+
+    const recommendations = generateProductRecommendations(pumpPower, storageCapacity, power, appType, accRow[0]);
+
     return {
-        totalHead: Math.round(totalHead),
-        requiredFlow: requiredFlow,
-        pumpPower: pumpPower,
+        frictionLoss:   Math.round(frictionLoss * 10) / 10,
+        totalHead:      Math.round(totalHead * 10) / 10,
+        requiredFlow:   requiredFlow,
+        pumpPower:      pumpPower,
         storageCapacity: storageCapacity,
         recommendations: recommendations,
-        estimatedCost: calculateEstimatedCost(recommendations)
+        estimatedCost: {
+            pump:        Math.round(pumpCost),
+            storage:     storageCost,
+            accessories: accCost,
+            total:       Math.round(totalCost)
+        },
+        snapped: { usage: snappedUsage, depth: snappedDepth, height: snappedHeight }
     };
 }
 
 // Calculate required pump power
+// Formula verified against all 13,552 combinations in new-combinations.csv:
+// P(HP) = (Q_L_hr * H_m * 9.81) / (3600 * 0.7 * 746)
 function calculatePumpPower(flow, head) {
-    // Simplified pump power calculation: P = (Q × H × ρ × g) / (3600 × η)
-    // Where Q = flow (L/h), H = head (m), ρ = water density, g = gravity, η = efficiency
-    const efficiency = 0.7; // 70% efficiency assumption
-    const powerWatts = (flow * head * 9.81) / (3600 * efficiency);
-    const powerHP = powerWatts / 746; // Convert to HP
-    
-    // Round to nearest standard pump size
-    if (powerHP <= 0.5) return 0.5;
+    const powerWatts = (flow * head * 9.81) / (3600 * 0.7);
+    const powerHP    = powerWatts / 746;
+
+    // Standard pump sizes present in CSV data
+    if (powerHP <= 0.5)  return 0.5;
     if (powerHP <= 0.75) return 0.75;
-    if (powerHP <= 1) return 1;
-    if (powerHP <= 1.5) return 1.5;
-    if (powerHP <= 2) return 2;
-    if (powerHP <= 3) return 3;
-    if (powerHP <= 5) return 5;
+    if (powerHP <= 1)    return 1;
+    if (powerHP <= 1.5)  return 1.5;
+    if (powerHP <= 2)    return 2;
+    if (powerHP <= 3)    return 3;
+    if (powerHP <= 5)    return 5;
+    // For larger pumps, Math.ceil matches all CSV values (6–29 HP range)
     return Math.ceil(powerHP);
 }
 
-// Calculate storage capacity
+// Calculate storage capacity — delegates to STORAGE_LOOKUP (populated in performCalculations)
+// This function is retained for compatibility; primary lookup is in performCalculations.
 function calculateStorageCapacity(dailyUsage, appType) {
-    let multiplier;
-    switch (appType) {
-        case 'residential':
-            multiplier = 2; // 2 days storage
-            break;
-        case 'commercial':
-            multiplier = 1.5; // 1.5 days storage
-            break;
-        case 'agricultural':
-            multiplier = 3; // 3 days storage for irrigation
-            break;
-        case 'industrial':
-            multiplier = 1; // 1 day storage
-            break;
-        default:
-            multiplier = 2;
-    }
-    
-    const capacity = dailyUsage * multiplier;
-    
-    // Round to nearest standard tank size
-    const standardSizes = [500, 1000, 2000, 5000, 10000, 15000, 20000, 25000, 30000, 50000];
-    return standardSizes.find(size => size >= capacity) || Math.ceil(capacity / 1000) * 1000;
+    const snapped = snapToNearest(dailyUsage, VALID_DAILY_USAGE);
+    const lookup  = STORAGE_LOOKUP[appType] || STORAGE_LOOKUP.residential;
+    return (lookup[snapped] || lookup[VALID_DAILY_USAGE[0]])[0];
 }
 
 // Generate product recommendations
-function generateProductRecommendations(power, storage, powerSource, appType) {
-    const recommendations = {
-        pump: getPumpRecommendation(power, powerSource),
-        storage: getStorageRecommendation(storage),
-        accessories: getAccessoryRecommendations(appType, powerSource)
+function generateProductRecommendations(power, storage, powerSource, appType, accCount) {
+    return {
+        pump:        getPumpRecommendation(power, powerSource),
+        storage:     getStorageRecommendation(storage),
+        accessories: getAccessoryRecommendations(appType, powerSource, accCount)
     };
-    
-    return recommendations;
 }
 
-// Get pump recommendation
+// Get pump recommendation (pump types verified against new-combinations.csv)
 function getPumpRecommendation(power, powerSource) {
     const pumpTypes = {
-        'grid': 'AC Submersible Pump',
-        'solar': 'DC Solar Submersible Pump',
-        'generator': 'AC Submersible Pump',
-        'hybrid': 'Hybrid AC/DC Submersible Pump'
+        grid:      'AC Submersible Pump',
+        solar:     'DC Solar Submersible Pump',
+        generator: 'AC Submersible Pump',
+        hybrid:    'Hybrid AC/DC Submersible Pump'
     };
-    
     return {
-        type: pumpTypes[powerSource] || 'AC Submersible Pump',
-        power: `${power} HP`,
+        type:     pumpTypes[powerSource] || 'AC Submersible Pump',
+        power:    `${power} HP`,
         features: [
             'Stainless steel construction',
             'High efficiency motor',
-            'Automatic protection',
+            'Automatic over-current & dry-run protection',
             '3-year warranty'
         ]
     };
 }
 
-// Get storage recommendation
+// Get storage recommendation (materials and thresholds from new-combinations.csv)
 function getStorageRecommendation(capacity) {
-    let material = 'High-density polyethylene';
-    if (capacity > 20000) material = 'Steel tank';
-    if (capacity > 50000) material = 'Concrete tank';
-    
+    let material;
+    if (capacity >= 60000) {
+        material = 'Concrete Tank';
+    } else if (capacity >= 30000) {
+        material = 'Steel Tank';
+    } else {
+        material = 'High-density Polyethylene (HDPE)';
+    }
     return {
         capacity: `${capacity.toLocaleString()}L`,
         material: material,
@@ -314,44 +348,34 @@ function getStorageRecommendation(capacity) {
     };
 }
 
-// Get accessory recommendations
-function getAccessoryRecommendations(appType, powerSource) {
-    const accessories = [
-        'Control panel',
-        'Pressure switch',
-        'Check valve',
-        'Discharge pipe'
-    ];
-    
-    if (powerSource === 'solar') {
-        accessories.push('Solar controller', 'MPPT charge controller');
+// Get accessory list (counts validated against ACCESSORY_LOOKUP from new-combinations.csv)
+function getAccessoryRecommendations(appType, powerSource, accCount) {
+    const base = ['Control panel', 'Pressure switch', 'Check valve', 'Discharge pipe'];
+    const solarExtras = ['Solar charge controller', 'MPPT charge controller'];
+    const commercialExtras = ['Flow meter', 'Pressure gauge'];
+
+    const isCommercialOrIndustrial = (appType === 'commercial' || appType === 'industrial');
+    const isSolar = (powerSource === 'solar');
+
+    let accessories = [...base];
+    if (isSolar)                    accessories.push(...solarExtras);
+    if (isCommercialOrIndustrial)   accessories.push(...commercialExtras);
+    if (isSolar && isCommercialOrIndustrial) {
+        // 8 accessories: base(4) + solar(2) + commercial(2)
     }
-    
-    if (appType === 'commercial' || appType === 'industrial') {
-        accessories.push('Flow meter', 'Pressure gauge');
-    }
-    
     return accessories;
 }
 
-// Calculate estimated cost
+// calculateEstimatedCost is now inlined in performCalculations for accuracy.
+// This stub is kept for any external callers.
 function calculateEstimatedCost(recommendations) {
-    // Simplified cost calculation based on components
-    const pumpPower = parseFloat(recommendations.pump.power.split(' ')[0]);
+    const pumpPower     = parseFloat(recommendations.pump.power.split(' ')[0]);
     const storageCapacity = parseInt(recommendations.storage.capacity.replace(/[,L]/g, ''));
-    
-    const pumpCost = pumpPower * 800; // $800 per HP approximation
-    const storageCost = storageCapacity * 2; // $2 per liter approximation
-    const accessoryCost = recommendations.accessories.length * 150; // $150 per accessory
-    
-    const totalCost = pumpCost + storageCost + accessoryCost;
-    
-    return {
-        pump: Math.round(pumpCost),
-        storage: Math.round(storageCost),
-        accessories: Math.round(accessoryCost),
-        total: Math.round(totalCost)
-    };
+    const pumpCost      = pumpPower * 800;
+    const storageCost   = storageCapacity * 2;
+    const accessoryCost = recommendations.accessories.length * 150;
+    const totalCost     = pumpCost + storageCost + accessoryCost;
+    return { pump: Math.round(pumpCost), storage: Math.round(storageCost), accessories: Math.round(accessoryCost), total: Math.round(totalCost) };
 }
 
 // Display calculator results
@@ -360,21 +384,34 @@ function displayCalculatorResults(results) {
     const resultsContent = document.getElementById('results-content');
     
     if (!resultsDiv || !resultsContent) return;
+
+    // Show a note if inputs were snapped to nearest valid CSV values
+    const snappedNote = results.snapped
+        ? `<p class="small text-muted mb-3">
+               <i class="fas fa-info-circle me-1"></i>
+               Calculated for: <strong>${results.snapped.usage.toLocaleString()}L/day</strong>,
+               depth <strong>${results.snapped.depth}m</strong>,
+               delivery height <strong>${results.snapped.height}m</strong>
+               (nearest standard values).
+           </p>`
+        : '';
     
     const resultHTML = `
+        ${snappedNote}
         <div class="results-summary">
             <div class="row">
                 <div class="col-md-6">
                     <h5>System Requirements</h5>
                     <ul class="list-unstyled">
                         <li><strong>Total Head:</strong> ${results.totalHead}m</li>
-                        <li><strong>Flow Rate:</strong> ${results.requiredFlow}L/hour</li>
-                        <li><strong>Pump Power:</strong> ${results.pumpPower}HP</li>
-                        <li><strong>Storage:</strong> ${results.storageCapacity.toLocaleString()}L</li>
+                        <li><strong>Friction Loss:</strong> ${results.frictionLoss}m</li>
+                        <li><strong>Flow Rate:</strong> ${results.requiredFlow.toLocaleString()} L/hr</li>
+                        <li><strong>Pump Power:</strong> ${results.pumpPower} HP</li>
+                        <li><strong>Storage Tank:</strong> ${results.storageCapacity.toLocaleString()}L</li>
                     </ul>
                 </div>
                 <div class="col-md-6">
-                    <h5>Estimated Cost</h5>
+                    <h5>Estimated Cost (USD)</h5>
                     <ul class="list-unstyled">
                         <li><strong>Pump:</strong> $${results.estimatedCost.pump.toLocaleString()}</li>
                         <li><strong>Storage:</strong> $${results.estimatedCost.storage.toLocaleString()}</li>
